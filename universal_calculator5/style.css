@@ -1,0 +1,180 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+.tabs {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tab-button {
+  padding: 12px 20px;
+  cursor: pointer;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+}
+
+.tab-button.active,
+.tab-button:hover {
+  background: #007bff;
+  transform: translateY(-2px);
+}
+
+.tab-content {
+  display: none;
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  animation: fadeIn 0.3s ease-in;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.display {
+  background: #1a1a2e;
+  color: #00ff88;
+  padding: 20px;
+  margin-bottom: 15px;
+  font-size: 28px;
+  min-height: 60px;
+  text-align: right;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: nowrap;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);
+  font-family: 'Courier New', monospace;
+}
+
+.memory-display {
+  background: rgba(233,236,239,0.8);
+  color: #333;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+  user-select: none;
+  font-family: monospace;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  max-width: 450px;
+}
+
+.buttons button {
+  padding: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  background: linear-gradient(145deg, #f8f8f8, #e8e8e8);
+  border-radius: 12px;
+  transition: all 0.2s;
+  font-weight: bold;
+  font-family: inherit;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.buttons button:hover {
+  background: linear-gradient(145deg, #e8e8e8, #d8d8d8);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.buttons button:active {
+  transform: translateY(0);
+}
+
+/* Специальные цвета кнопок */
+button[data-func="op"] {
+  background: linear-gradient(145deg, #ff6b6b, #ee5a52) !important;
+  color: white !important;
+}
+
+button[data-func="func"] {
+  background: linear-gradient(145deg, #4ecdc4, #44a08d) !important;
+  color: white !important;
+}
+
+button[data-func="const"] {
+  background: linear-gradient(145deg, #45b7d1, #3498db) !important;
+  color: white !important;
+}
+
+input, select {
+  display: block;
+  margin-bottom: 15px;
+  padding: 12px;
+  width: 100%;
+  max-width: 300px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 10px rgba(0,123,255,0.3);
+}
+
+button:not(.tab-button) {
+  background: linear-gradient(145deg, #007bff, #0056b3);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+}
+
+button:not(.tab-button):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,123,255,0.4);
+}
+
+#eq-result, #decode-result, #health-result {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border-left: 5px solid #007bff;
+  font-family: monospace;
+  white-space: pre-wrap;
+  min-height: 20px;
+  line-height: 1.6;
+}
